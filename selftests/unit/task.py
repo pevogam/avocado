@@ -56,6 +56,12 @@ class TaskStatusServiceTest(unittest.TestCase):
         self.assertIsNone(self.service._connection)
         connection.close.assert_called_once_with()
 
+    def test_close_does_not_create_a_connection(self):
+        with patch.object(self.service, "_create_connection") as create_connection:
+            self.service.close()
+
+        create_connection.assert_not_called()
+
     def test_tcp_connection_uses_configured_timeout(self):
         connection = Mock()
 
