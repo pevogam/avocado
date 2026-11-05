@@ -256,6 +256,20 @@ class AvocadoInstrumentedTestRunner(BaseRunner):
                         fail_class="InstrumentedTestMessageQueueError",
                     )
                     return
+                except OSError as error:
+                    AvocadoInstrumentedTestRunner._wait_for_exit(process)
+                    fail_reason = (
+                        f"Instrumented test process PID {process.pid} message queue "
+                        f"failed with {error.__class__.__name__}: {error}; "
+                        f"exit code={process.exitcode}"
+                    )
+                    yield messages.FinishedMessage.get(
+                        "error",
+                        fail_reason=fail_reason,
+                        returncode=process.exitcode,
+                        fail_class="InstrumentedTestMessageQueueError",
+                    )
+                    return
                 if message.get("type") != "early_state":
                     yield message
                 if message.get("status") == "finished":
