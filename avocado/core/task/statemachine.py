@@ -15,7 +15,7 @@ LOG = logging.getLogger(__name__)
 #: a runner process normally sends its finished message before exiting so allow
 #: the status server a delivery grace period, but never let a missing
 #: terminal message stall the state machine indefinitely
-DEFAULT_TERMINAL_MESSAGE_TIMEOUT = 300.0
+DEFAULT_TERMINAL_MESSAGE_TIMEOUT = 3000.0
 
 
 class TaskStateMachine:
